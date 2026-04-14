@@ -7,25 +7,29 @@ Predicts IPL match winners and answers natural language questions about IPL hist
 - **API** — FastAPI backend
 - **UI** — Streamlit frontend
 
+<img width="1912" height="945" alt="image" src="https://github.com/user-attachments/assets/a6d81bac-2365-463a-90ee-f76c771ddc0d" />
+
+
 ---
 
 ## 📁 Project Structure
 
 ```
-train-model/
+ipl-ai-assistant/
 ├── datasets/
-│   └── ipl_2008_2024_complete.csv
-├── features.py          ← feature engineering (shared by train + app)
-├── train.py             ← train the prediction model → model.joblib
-├── build_qa_model.py    ← build Q&A retrieval model → qa_model.joblib
-├── app.py               ← FastAPI backend
-├── streamlit_app.py     ← Streamlit frontend
-├── test_qa.py           ← 22-question test suite
-├── model.joblib         ← trained model bundle (generated)
-├── qa_model.joblib      ← Q&A retrieval model (generated)
-├── metrics.json         ← training metrics (generated)
-├── requirements.txt
-└── Dockerfile
+│   └── ipl_2008_2024_complete.csv       ← Training data only (2,217 rows)
+├── src/
+│   ├── features.py                      ← Feature engineering logic
+│   ├── train.py                         ← Model training (4 models tested)
+│   ├── build_qa_model.py                ← Generates 42K+ Q&A pairs
+│   ├── app.py                           ← FastAPI backend (3 endpoints)
+│   └── streamlit_app.py                 ← Frontend UI (3 tabs)
+├── models/
+│   ├── model.joblib                     ← Trained ML pipeline (runtime)
+│   ├── qa_model.joblib                  ← TF-IDF + answers (runtime)
+│   └── metrics.json                     ← Performance metrics
+└── tests/
+    └── test_qa.py                       ← 22 ground-truth tests
 ```
 
 ---
@@ -208,6 +212,9 @@ curl -X POST http://127.0.0.1:8000/chat \
 ```json
 {"reply": "🏏 Mumbai Indians vs Chennai Super Kings\n\n🏆 Predicted winner: Chennai Super Kings (confidence: 85%)"}
 ```
+<img width="1912" height="945" alt="image" src="https://github.com/user-attachments/assets/6444eb10-bba2-457a-9699-41d17ccd0fa6" />
+
+
 
 ### POST /predict
 ```bash
@@ -238,6 +245,10 @@ curl -X POST http://127.0.0.1:8000/predict \
 }
 ```
 
+<img width="1917" height="930" alt="image" src="https://github.com/user-attachments/assets/b8d1f18f-b78a-4e0a-bfb5-6d4568c918cb" />
+
+<img width="1917" height="943" alt="image" src="https://github.com/user-attachments/assets/f9b89569-9227-40db-82ba-b3367f4444cc" />
+
 ---
 
 ## 💬 What You Can Ask
@@ -257,6 +268,9 @@ tell me about match 335982
 who won on 2024-03-27
 which stadium was the match on 2008-04-18
 ```
+
+<img width="1918" height="855" alt="image" src="https://github.com/user-attachments/assets/230ba687-003b-43ae-a47d-cb8e721f5ad5" />
+
 
 ### Aggregate stats
 ```
